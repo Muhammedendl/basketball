@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basketball Scoreboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scoreboard">
+  <div class="header">
+    <span class="ball-icon">🏀</span>
+    <span class="title">Basketball Scoreboard</span>
+    <span class="ball-icon">🏀</span>
+  </div>
+
+  <div class="meta-row">
+    <span class="period-label">QTR</span>
+    <div class="period-controls">
+      <button class="btn btn-period" onclick="changePeriod(-1)">−</button>
+      <span class="period-val" id="period">1</span>
+      <button class="btn btn-period" onclick="changePeriod(1)">+</button>
+    </div>
+    <div class="separator-dot"></div>
+    <span class="clock" id="clock">12:00</span>
+  </div>
+
+  <div class="scores-row">
+    <div class="team-panel home">
+      <span class="team-name-tag">Home</span>
+      <div class="score-display" id="home-score">0</div>
+      <span class="team-name" id="home-name">BULLS</span>
+      <div class="score-controls">
+        <button class="btn btn-point" onclick="addScore('home', 1)">+1</button>
+        <button class="btn btn-point" onclick="addScore('home', 2)">+2</button>
+        <button class="btn btn-point" onclick="addScore('home', 3)">+3</button>
+        <button class="btn btn-undo" onclick="addScore('home', -1)">−</button>
+      </div>
+    </div>
+
+    <div class="vs-divider">VS</div>
+
+    <div class="team-panel guest">
+      <span class="team-name-tag">Guest</span>
+      <div class="score-display" id="guest-score">0</div>
+      <span class="team-name" id="guest-name">LAKERS</span>
+      <div class="score-controls">
+        <button class="btn btn-point" onclick="addScore('guest', 1)">+1</button>
+        <button class="btn btn-point" onclick="addScore('guest', 2)">+2</button>
+        <button class="btn btn-point" onclick="addScore('guest', 3)">+3</button>
+        <button class="btn btn-undo" onclick="addScore('guest', -1)">−</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="extras-row">
+    <div class="extras-panel">
+      <span class="extras-label">Timeouts</span>
+      <div class="extras-data">
+        <div class="extra-team">
+          <span class="extra-team-name">Home</span>
+          <div class="dots" id="timeouts-home"></div>
+        </div>
+        <div class="extra-team">
+          <span class="extra-team-name">Guest</span>
+          <div class="dots" id="timeouts-guest"></div>
+        </div>
+      </div>
+    </div>
+    <div class="extras-panel">
+      <span class="extras-label">Fouls</span>
+      <div class="extras-data">
+        <div class="extra-team">
+          <span class="extra-team-name">Home</span>
+          <div class="dots" id="fouls-home"></div>
+        </div>
+        <div class="extra-team">
+          <span class="extra-team-name">Guest</span>
+          <div class="dots" id="fouls-guest"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls-bar">
+    <button class="btn btn-control" onclick="toggleTimer()" id="timer-btn">▶ START</button>
+    <button class="btn btn-control" onclick="resetTimer()">⟳ RESET CLOCK</button>
+    <button class="btn btn-control btn-reset" onclick="resetAll()">✕ RESET ALL</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
